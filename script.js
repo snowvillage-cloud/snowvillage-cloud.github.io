@@ -123,6 +123,7 @@ const NAV_ITEMS = [
   { key: "guide", label: "歩き方", path: "/guide/" },
   { key: "about", label: "運営", path: "/about/" },
   { key: "events", label: "イベント", path: "/events/" },
+  { key: "usergroup", label: "ユーザーグループ", path: "/usergroup/" },
   { key: "calendar", label: "カレンダー", path: "/calendar/" },
   { key: "contents", label: "コンテンツ", path: "/contents/" },
   { key: "links", label: "リンク集", path: "/links/" },
@@ -141,6 +142,7 @@ const PAGE_TITLES = {
   calendar: "カレンダー",
   contents: "コンテンツ",
   links: "リンク集",
+  usergroup: "ユーザーグループ",
   join: "Slackに参加",
   news: "お知らせ",
 };

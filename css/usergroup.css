@@ -1,0 +1,78 @@
+/* --- ユーザーグループページ用スタイル（共通変数・.btn を利用、クラスは ug- で名前空間化） --- */
+
+.ug-page { padding-top: 150px; padding-bottom: 100px; }
+.ug-page section { padding: 0; }
+
+.ug-hero { text-align: center; margin-bottom: 40px; }
+.ug-hero h1 { color: var(--secondary); font-size: 2.8rem; margin-bottom: 15px; }
+.ug-hero p { color: var(--text-light); font-size: 1.1rem; max-width: 760px; margin: 0 auto; }
+.ug-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+.btn-ug-secondary {
+  background: #fff; color: var(--primary) !important;
+  border: 2px solid var(--primary); box-shadow: none;
+}
+.btn-ug-secondary:hover { background: var(--acc-blue); box-shadow: none; }
+
+.ug-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 880px; margin: 32px auto 0; list-style: none; }
+.ug-stat { background: var(--acc-blue); border-radius: 15px; padding: 18px; text-align: center; }
+.ug-stat b { display: block; font-size: 2rem; color: var(--secondary); line-height: 1.2; }
+.ug-stat span { font-size: 0.85rem; color: var(--text); }
+
+/* 絞り込み */
+.ug-filter { background: var(--card-bg); border: 1px solid #e2e8f0; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); padding: 30px; margin-bottom: 40px; }
+.ug-filter-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.ug-filter h2 { font-size: 1.4rem; color: var(--secondary); text-align: left; margin: 0; }
+.ug-filter-head p, .ug-note { color: var(--text-light); font-size: 0.85rem; }
+.ug-reset { background: #fff; border: 1px solid #cbd5e0; color: var(--text); cursor: pointer; font: inherit; font-size: 0.85rem; padding: 8px 16px; border-radius: 20px; }
+.ug-reset:hover { background: var(--acc-blue); border-color: var(--primary); }
+.ug-search-label { display: block; margin: 20px 0 6px; font-weight: 600; font-size: 0.9rem; }
+.ug-search { width: 100%; padding: 12px 16px; font: inherit; border: 2px solid #e2e8f0; border-radius: 12px; }
+.ug-search:focus { outline: none; border-color: var(--primary); }
+.ug-facets { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 32px; margin-top: 20px; }
+.ug-facet h3 { font-size: 0.95rem; color: var(--secondary); margin-bottom: 8px; }
+.ug-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ug-chip { padding: 8px 16px; border-radius: 20px; font: inherit; font-size: 0.85rem; cursor: pointer; border: 1px solid #cbd5e0; background: #fff; color: var(--text); transition: var(--transition); }
+.ug-chip:hover { border-color: var(--primary); background: var(--acc-blue); }
+.ug-chip.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+.ug-chip.on::before { content: "✓ "; }
+.ug-note { margin-top: 16px; }
+
+/* 一覧 */
+.ug-list-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.ug-list-head h2 { font-size: 1.4rem; color: var(--secondary); text-align: left; margin: 0; }
+.ug-count { font-size: 0.85rem; background: var(--acc-blue); color: var(--secondary); padding: 2px 12px; border-radius: 999px; margin-left: 8px; font-weight: 500; }
+.ug-list-head p { color: var(--text-light); font-size: 0.85rem; }
+.ug-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; list-style: none; }
+.ug-card { padding: 0; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.ug-cover { padding: 16px 20px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 130px; background: linear-gradient(135deg, var(--secondary), var(--primary)); }
+.ug-cover h3 { font-size: 1.2rem; line-height: 1.4; }
+.ug-tags { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; }
+.ug-tag { font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #fff; color: var(--secondary); }
+.ug-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.ug-catch { background: var(--acc-blue); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; font-weight: 700; color: var(--secondary); }
+.ug-meta { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.ug-meta li { font-size: 0.8rem; padding: 2px 10px; border-radius: 6px; background: #f1f5f9; border: 1px solid #e2e8f0; }
+.ug-sec-title { font-size: 0.9rem; font-weight: 700; color: var(--secondary); margin-bottom: 4px; }
+.ug-text { font-size: 0.9rem; white-space: pre-line; line-height: 1.7; }
+.ug-more { background: none; border: none; padding: 4px 0; color: var(--primary); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.ug-more:hover { text-decoration: underline; }
+.ug-change { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }
+.ug-card details summary { cursor: pointer; color: var(--primary); font-weight: 700; font-size: 0.9rem; padding: 6px 0; }
+.ug-card details[open] summary { margin-bottom: 8px; }
+.ug-org { list-style: none; font-size: 0.85rem; }
+.ug-links { margin-top: auto; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+.ug-links h4 { font-size: 0.8rem; color: var(--text-light); font-weight: 500; }
+.ug-link-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ug-lk { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-decoration: none; color: #fff; background: var(--secondary); }
+.ug-lk:hover { opacity: 0.85; }
+.ug-lk::after { content: "↗"; font-weight: 400; }
+.ug-lk.yt { background: #c4161c; }
+.ug-lk.blog { background: var(--primary); }
+.ug-lk.slack { background: #4a154b; }
+.ug-lk.x { background: #000; }
+.ug-empty { grid-column: 1 / -1; text-align: center; padding: 48px; border-radius: 15px; border: 2px dashed #cbd5e0; }
+.ug-updated { text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 40px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 900px) { .ug-stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .ug-grid { grid-template-columns: 1fr; } .ug-filter { padding: 20px; } }

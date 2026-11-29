@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ユーザーグループ - SnowVillage</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="header-container"></div>
+
+    <main class="container ug-page">
+      <div class="ug-hero reveal">
+        <h1>User Groups</h1>
+        <p>初心者向けの勉強会から、テーマ別分科会、YouTube 配信、地域コミュニティまで。あなたの関心やスタイルに合った Snowflake ユーザーグループを探してみましょう。</p>
+        <div class="ug-actions">
+          <a class="btn" href="#filter">ユーザーグループを探す</a>
+          <a class="btn btn-ug-secondary" href="https://techplay.jp/community_group/snowflake_users" target="_blank" rel="noopener noreferrer">イベントを見る<span class="sr-only">（TECH PLAY・新しいタブで開きます）</span></a>
+        </div>
+        <ul class="ug-stats" id="stats" aria-label="ユーザーグループの概要"></ul>
+      </div>
+
+      <div class="ug-filter reveal" id="filter" tabindex="-1" aria-labelledby="filter-title">
+        <div class="ug-filter-head">
+          <div>
+            <h2 id="filter-title">ユーザーグループを絞り込む</h2>
+            <p>キーワードや条件を選ぶと、下の一覧がすぐに切り替わります</p>
+          </div>
+          <button type="button" class="ug-reset" id="reset">条件をすべてリセット</button>
+        </div>
+        <label class="ug-search-label" for="q">キーワードで探す</label>
+        <input class="ug-search" id="q" type="search" autocomplete="off" placeholder="例：初心者、AI、関西、YouTube など" aria-describedby="q-help" />
+        <p id="q-help" class="sr-only">グループ名・キャッチコピー・活動内容・幹事名から検索します</p>
+        <div class="ug-facets" id="facets"></div>
+        <p class="ug-note">※ 同じ項目の中で複数選ぶと「どれかに当てはまる」、別の項目どうしは「すべてに当てはまる」グループを表示します。</p>
+      </div>
+
+      <div class="ug-list-head" id="groups">
+        <h2>ユーザーグループ一覧 <span class="ug-count" id="count" role="status" aria-live="polite"></span></h2>
+        <p>「立ち上げストーリー・背景を読む」を開くと詳しい情報が読めます</p>
+      </div>
+      <ul class="ug-grid" id="grid" aria-label="ユーザーグループ一覧"></ul>
+
+      <p class="ug-updated">※ 掲載内容は <strong id="updated-at"></strong> の情報です。所属・幹事・活動内容などは変更になっている場合があります。最新情報は各グループのリンク先をご確認ください。</p>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../script.js"></script>
+    <script>
+      renderHeader("..", "usergroup");
+      renderFooter();
+    </script>
+    <script src="config.js"></script>
+<script src="loader.js"></script>
+<script>
+(async () => {
+  let G = [];
+
+  // Facet definitions. Selecting multiple values within a facet = OR; across facets = AND.
+  const FACETS = [
+    { key: "levels",     icon: "📚", label: "対象レベル",     options: ["初心者", "初級", "中級", "上級"] },
+    { key: "venues",     icon: "📍", label: "開催形態",       options: ["オンライン", "対面", "ハイブリッド"] },
+    { key: "activities", icon: "📣", label: "メイン活動形態", options: ["イベント・勉強会", "YouTube・動画配信", "Slackコミュニティ", "コンテンツ制作"] },
+    { key: "domains",    icon: "🧭", label: "テーマ・領域",   options: ["Snowflake全般", "アーキテクチャ・基盤", "AI/ML・データサイエンス", "データマネジメント", "ビジネス活用", "アプリ開発", "業界特化", "地域コミュニティ"] },
+    { key: "jobs",       icon: "👤", label: "対象職種",       options: ["全職種", "データエンジニア", "データアナリスト", "データサイエンティスト", "アナリティクスエンジニア", "BIエンジニア"] },
+  ];
+  const state = Object.fromEntries(FACETS.map(f => [f.key, new Set()]));
+  let query = "";
+
+  // Dark-only gradients: white text ≥ 4.5:1 across the whole cover.
+  const COVERS = [
+    "linear-gradient(135deg,#0b1f3a,#0a6b9e)",
+    "linear-gradient(135deg,#2e1065,#5b21b6)",
+    "linear-gradient(135deg,#083344,#0e7490)",
+    "linear-gradient(135deg,#172554,#1d4ed8)",
+    "linear-gradient(135deg,#042f2e,#0f766e)",
+    "linear-gradient(135deg,#500724,#9d174d)",
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u) ? esc(u) : "#";
+  const ic = e => `<span aria-hidden="true">${e}</span>`;
+  const NEW_TAB = `<span class="sr-only">（新しいタブで開きます）</span>`;
+  const ext = (cls, url, label) => `<a class="ug-lk ${cls}" href="${url}" target="_blank" rel="noopener">${label}${NEW_TAB}</a>`;
+
+  // jobs: groups targeting "全職種" match any job filter
+  const matchesFacet = (g, key, sel) => {
+    if (!sel.size) return true;
+    if (key === "jobs" && g.jobs.includes("全職種")) return true;
+    return g[key].some(v => sel.has(v));
+  };
+
+  function filtered() {
+    const q = query.trim().toLowerCase();
+    return G.filter(g =>
+      FACETS.every(f => matchesFacet(g, f.key, state[f.key])) &&
+      (!q || [g.name, g.catch, g.main, g.story, g.change, g.jobsRaw, g.organizers.join(" ")].join(" ").toLowerCase().includes(q))
+    );
+  }
+
+  function renderStats() {
+    const ch = new Set(G.flatMap(g => g.channels)).size;
+    const online = G.filter(g => g.venues.includes("オンライン") || g.venues.includes("ハイブリッド")).length;
+    const themes = new Set(G.flatMap(g => g.domains)).size;
+    document.getElementById("stats").innerHTML = [
+      [G.length, "ユーザーグループ"],
+      [themes, "カバーするテーマ・領域"],
+      [online, "オンライン参加できるグループ"],
+      [ch, "SnowVillage Slack チャンネル"],
+    ].map(([n, l]) => `<li class="ug-stat"><b>${n}</b><span>${l}</span></li>`).join("");
+  }
+
+  function chip(k, v, label) {
+    return `<button type="button" class="ug-chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="false">${esc(label)}</button>`;
+  }
+
+  function renderFacets() {
+    document.getElementById("facets").innerHTML = FACETS.map(f => `
+      <div class="ug-facet" role="group" aria-labelledby="fh-${f.key}">
+        <h3 id="fh-${f.key}">${ic(f.icon)} ${f.label}</h3>
+        <div class="ug-chips">${chip(f.key, "", "すべて")}${f.options.map(o => chip(f.key, o, o)).join("")}</div>
+      </div>`).join("");
+    syncChips();
+  }
+
+  // Update chip state in place so keyboard focus is never lost.
+  function syncChips() {
+    document.querySelectorAll(".ug-chip").forEach(b => {
+      const set = state[b.dataset.k];
+      const on = b.dataset.v ? set.has(b.dataset.v) : set.size === 0;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  const levelTag = g => g.levels.length === 4 ? "全レベル" : g.levels.join("・");
+
+  const CLAMP_LEN = 120;
+  function clamp(text, i) {
+    if (text.length <= CLAMP_LEN) return `<p class="ug-text">${esc(text)}</p>`;
+    const id = `main-${i}`;
+    return `<p class="ug-text" id="${id}">${esc(text.slice(0, CLAMP_LEN).trimEnd())}…</p>` +
+      `<button type="button" class="ug-more" data-more="${id}" data-i="${i}" aria-expanded="false" aria-controls="${id}">続きを読む</button>`;
+  }
+
+  function card(g, i) {
+    const links = [
+      ...g.techplay.map(u => ext("tp", safeUrl(u), `${ic("⚡")} TECH PLAY`)),
+      ...g.youtube.map(u => ext("yt", safeUrl(u), `${ic("▶")} YouTube`)),
+      ...g.blog.map(u => ext("blog", safeUrl(u), `${ic("📝")} ${esc(new URL(u).hostname.replace(/^www\./, ""))}`)),
+    ];
+    if (g.sns) {
+      const h = g.sns.replace(/^@/, "");
+      links.push(ext("x", `https://x.com/${encodeURIComponent(h)}`, `<span aria-hidden="true">𝕏</span><span class="sr-only">X（旧Twitter）</span> @${esc(h)}`));
+    }
+    const ch = g.channels.length
+      ? `<div><p class="ug-sec-title">SnowVillage Slack チャンネル</p><ul class="ug-meta">${g.channels.map(c => `<li>${esc(c.startsWith("#") ? c : "#" + c)}</li>`).join("")}</ul></div>`
+      : "";
+    const venue = g.venues.length === 3 ? "オンライン/対面/ハイブリッド" : g.venues.join("・");
+    const id = `g${i}`;
+    return `<li><article class="ug-card" aria-labelledby="${id}">
+      <div class="ug-cover" style="background:${COVERS[i % COVERS.length]}">
+        <ul class="ug-tags" aria-label="レベルと開催形態">
+          <li class="ug-tag">${ic("📚")} <span class="sr-only">対象レベル：</span>${esc(levelTag(g))}</li>
+          <li class="ug-tag">${ic("📍")} <span class="sr-only">開催形態：</span>${esc(venue)}</li>
+        </ul>
+        <h3 id="${id}">${esc(g.name)}</h3>
+      </div>
+      <div class="ug-body">
+        ${g.catch ? `<p class="ug-catch">${esc(g.catch)}</p>` : ""}
+        <div><p class="ug-sec-title">メインの活動スタイル</p>${clamp(g.main, i)}</div>
+        ${g.change ? `<div class="ug-change"><p class="ug-sec-title">参加するとこんなことが起こるかも</p><p class="ug-text">${esc(g.change)}</p></div>` : ""}
+        <details>
+          <summary>立ち上げストーリー・背景を読む</summary>
+          <p class="ug-text">${esc(g.story)}</p>
+          ${g.message ? `<p class="ug-sec-title">運営・メンバーからのメッセージ</p><p class="ug-text">${esc(g.message)}</p>` : ""}
+          ${g.organizers.length ? `<p class="ug-sec-title">幹事</p><ul class="ug-org">${g.organizers.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
+          <p class="ug-sec-title">対象職種</p><p class="ug-text">${esc(g.jobsRaw)}</p>
+          <p class="ug-sec-title">カテゴリ</p>
+          <ul class="ug-meta">
+            ${g.activities.map(a => `<li>${ic("📣")} ${esc(a)}</li>`).join("")}
+            ${g.domains.map(d => `<li>${esc(d)}</li>`).join("")}
+          </ul>
+        </details>
+        ${ch}
+        <div class="ug-links">
+          <h4>イベント・コミュニティ参加リンク</h4>
+          <div class="ug-link-row">${links.join("") || ext("slack", "https://snowvillage.cloud/", `${ic("❄")} SnowVillage Slack で参加`)}</div>
+        </div>
+      </div>
+    </article></li>`;
+  }
+
+  function renderList() {
+    const list = filtered();
+    document.getElementById("count").textContent = `${list.length}グループ表示中`;
+    document.getElementById("grid").innerHTML = list.length
+      ? list.map(g => card(g, G.indexOf(g))).join("")
+      : `<li class="ug-empty">条件に合うユーザーグループが見つかりませんでした。条件を減らすか「条件をすべてリセット」を押してください。</li>`;
+  }
+
+  document.getElementById("grid").addEventListener("click", e => {
+    const b = e.target.closest(".ug-more"); if (!b) return;
+    const p = document.getElementById(b.dataset.more), full = G[+b.dataset.i].main;
+    const open = b.getAttribute("aria-expanded") === "true";
+    p.textContent = open ? full.slice(0, CLAMP_LEN).trimEnd() + "…" : full;
+    b.textContent = open ? "続きを読む" : "閉じる";
+    b.setAttribute("aria-expanded", String(!open));
+  });
+  document.getElementById("facets").addEventListener("click", e => {
+    const b = e.target.closest(".ug-chip"); if (!b) return;
+    const set = state[b.dataset.k], v = b.dataset.v;
+    if (!v) set.clear(); else set.has(v) ? set.delete(v) : set.add(v);
+    syncChips(); renderList();
+  });
+  document.getElementById("q").addEventListener("input", e => { query = e.target.value; renderList(); });
+  document.getElementById("reset").addEventListener("click", () => {
+    Object.values(state).forEach(s => s.clear()); query = ""; document.getElementById("q").value = "";
+    syncChips(); renderList();
+  });
+
+  const updatedAt = (window.SV_CONFIG && window.SV_CONFIG.updatedAt) || "";
+  document.getElementById("updated-at").textContent = updatedAt ? `${updatedAt}時点` : "掲載時点";
+
+  renderFacets();
+  document.getElementById("grid").innerHTML = `<li class="ug-empty" role="status">読み込み中…</li>`;
+  try {
+    G = await window.loadGroups();
+  } catch (err) {
+    document.getElementById("grid").innerHTML = `<li class="ug-empty" role="alert">${esc(err.message)}</li>`;
+    return;
+  }
+  renderStats(); renderList();
+})();
+</script>
+</body>
+</html>
