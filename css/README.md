@@ -15,6 +15,7 @@ SnowVillage公式サイトのビジュアルとレスポンシブ挙動を定義
 | **`join.css`** | **Slack参加・同意フォーム** | `.rules-box`, `.rule-item`, `.agreement-area`, `.checkbox-container`<br>※独自デザインの同意チェックボックスと、無効化ボタン（`.disabled`）のスタイル。 |
 | **`calendar.css`** | **イベントカレンダー** | `.calendar-wrapper`, `.calendar-section`<br>※Googleカレンダーの `iframe` をスマホ画面にレスポンシブ対応させるためのラッパー制御。 |
 | **`events.css`** | **イベント一覧（Tech Play等）** | `.event-card` 等のイベント情報表示レイアウト。 |
+| **`usergroup.css`** | **ユーザーグループ一覧** | `.ug-*`（絞り込み・カード・リンクボタン）<br>※クラス名は `ug-` で名前空間化。色・`.btn` は共通のものを利用。 |
 
 ## 📐 設計のコア・アーキテクチャ
 
