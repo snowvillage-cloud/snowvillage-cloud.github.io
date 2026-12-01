@@ -194,7 +194,7 @@ const renderHeader = (pathToRoot, activeMenu) => {
   const logoSrc = `${pathToRoot}/images/brand/logo-white.png`;
   const logoHtml = `<a href="${pathToRoot}/" class="logo logo-home" aria-label="SnowVillage">
            <img src="${logoSrc}" alt="" class="logo-mark" />
-           <span class="logo-text">SnowVillage</span>
+           <img src="${pathToRoot}/images/brand/logo-wordmark.png" alt="SnowVillage" class="logo-wordmark" width="2048" height="406" />
          </a>`;
 
   // about 配下のサブページも「運営」タブをアクティブ扱い

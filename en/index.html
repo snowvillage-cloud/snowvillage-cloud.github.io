@@ -41,7 +41,6 @@
       .en-header .nav-container { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
       .en-header .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--secondary); font-weight: 800; }
       .en-header .logo-mark { height: 36px; width: auto; display: block; }
-      .en-header .logo-text { font-size: 1.3rem; letter-spacing: 0.5px; color: var(--secondary); }
 
       .en-nav { display: flex; gap: 22px; list-style: none; padding: 0; margin: 0; align-items: center; }
       .en-nav a {
@@ -259,7 +258,6 @@
       }
       @media screen and (max-width: 768px) {
         .en-calendar-wrapper { height: 460px; }
-        .en-header .logo-text { display: none; }
         .en-channel-list { grid-template-columns: 1fr; }
       }
     </style>
@@ -269,7 +267,7 @@
       <div class="container nav-container">
         <a href="./" class="logo" aria-label="SnowVillage">
           <img src="../images/brand/logo-white.png" alt="" class="logo-mark" />
-          <span class="logo-text">SnowVillage</span>
+          <img src="../images/brand/logo-wordmark.png" alt="SnowVillage" class="logo-wordmark" width="2048" height="406" />
         </a>
         <ul class="en-nav">
           <li><a href="#about">About</a></li>

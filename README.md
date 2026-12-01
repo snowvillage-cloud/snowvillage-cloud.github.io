@@ -29,7 +29,7 @@ Snowflake ユーザーコミュニティ「SnowVillage」のポータルサイ�
 ## ブランドルール
 
 - 表記は **「SnowVillage」** に統一。`Snow Village` / `SNOW VILLAGE` / `Snow` と `Village` を分割した装飾 (`<span>` 等) は禁止。
-- ロゴは `images/brand/logo-white.png`。ファビコンは `images/brand/favicon.png`。
+- シンボルマークは `images/brand/logo-white.png`、ヘッダーの文字ロゴは `images/brand/logo-wordmark.png`。文字ロゴは縦横比を維持して表示する。ファビコンは `images/brand/favicon.png`。
 - ページタイトルは `{メニュー名} - SnowVillage` に揃える（`script.js` の `setPageTitle` が自動付与）。
 
 ## 運用
