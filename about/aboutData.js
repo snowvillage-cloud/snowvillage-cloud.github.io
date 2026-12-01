@@ -34,7 +34,7 @@ const mayorsData = [
   {
     name: "あれ",
     role: "Snowflake Data Superheroes 2024-2026",
-    desc: "DATUM STUDIO株式会社 プリンシパルエンジニア<br />Snowflake女子会、コンテナグループ、Frosty Friday をよろしくね！",
+    desc: "株式会社RONNABYTE プリンシパルエンジニア<br />Snowflake女子会、コンテナグループ、Frosty Friday をよろしくね！",
     departments: ["Event", "Growth", "Operation"],
     photo: "../images/organizers/allllllllez.jpg",
     xUrl: "https://x.com/__allllllllez__",
