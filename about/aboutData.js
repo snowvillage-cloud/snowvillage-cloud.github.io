@@ -52,7 +52,7 @@ const mayorsData = [
   {
     name: "すずき",
     role: "Brand部門リーダー / Snowflake Squad 2024-2026",
-    desc: "船井総研ヒューマンキャピタルコンサルティング データチームマネージャー<br>Data ManagementやUnconferenceなどの分科会イベントにも是非参加してください！",
+    desc: "Data ManagementやUnconferenceなどの分科会イベントにも是非参加してください！",
     departments: ["Event", "Brand"],
     photo: "../images/organizers/ryo_suzuki.jpg",
     xUrl: "https://x.com/suzupappa",
