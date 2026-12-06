@@ -1,3 +1,7 @@
+// Load the date-gated greeting from the site root, including on nested pages.
+import(new URL("./special/new-year/index.js", document.currentScript.src).href)
+  .catch((error) => console.warn("SnowVillage: New Year event unavailable.", error));
+
 // --- トップページの季節Hero背景 ---
 // テスト終了後に null へ戻すと、実際の日付判定に切り替わる。
 const SEASONAL_HERO_TEST_DATE = null;

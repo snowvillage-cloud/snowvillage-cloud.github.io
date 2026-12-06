@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "SnowVillage New Year Brush";
+  src: url("./assets/yuji-syuku-subset.woff2?v=2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.nyp-dialog {
+  width: min(850px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  overflow: auto;
+  color: #292923;
+  background: #fcf9f2;
+  box-shadow: 0 24px 100px rgba(10, 25, 37, .27);
+  font-family: "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.nyp-dialog::backdrop { background: rgba(10, 23, 35, .28); }
+.nyp-dialog[open] { animation: nyp-arrive 600ms cubic-bezier(.2, .75, .2, 1) both; }
+.nyp-dialog *, .nyp-dialog *::before, .nyp-dialog *::after { box-sizing: border-box; }
+.nyp-card { position: relative; padding: 30px 38px 24px; background: radial-gradient(ellipse at 5% 40%, rgba(195, 166, 104, .055), transparent 65%), #fcf9f2; }
+.nyp-card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: #a63b2d; pointer-events: none; }
+.nyp-topline { display: flex; align-items: center; gap: 18px; padding-right: 42px; }
+.nyp-edition { display: flex; gap: 12px; align-items: center; }
+.nyp-year { font: 400 37px/1 Georgia, serif; color: #5d584c; letter-spacing: 1px; }
+.nyp-zodiac { display: grid; place-items: center; width: 28px; height: 30px; border: 1px solid #ad4637; color: #ad4637; font: 400 20px/1 "SnowVillage New Year Brush", "Yu Mincho", serif; transform: rotate(-4deg); }
+.nyp-date { color: #817565; font: 400 12px/1.5 "Yu Mincho", serif; letter-spacing: 2px; }
+.nyp-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; border: 0; color: #746e63; font: 300 29px/1 Arial, sans-serif; cursor: pointer; }
+.nyp-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 25px; align-items: center; padding: 26px 0 30px; }
+.nyp-art { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; flex-direction: column; min-width: 0; }
+.nyp-sun { position: absolute; z-index: -1; top: 10%; left: 10%; width: 75%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ead8ad, #dfc893); opacity: .28; }
+.nyp-sheep { display: block; width: 100%; max-width: 355px; height: auto; object-fit: contain; }
+.nyp-art-caption { padding-top: 14px; font: 400 13px/1.5 "SnowVillage New Year Brush", "Yu Mincho", serif; color: #817565; letter-spacing: 4px; }
+.nyp-words, .nyp-title, .nyp-message { display: flex; flex-direction: row-reverse; align-items: flex-start; }
+.nyp-words { gap: 26px; }
+.nyp-title { gap: 6px; margin: 0; padding: 0; color: #262a29; font: 400 33px/1.35 "SnowVillage New Year Brush", "Yu Mincho", serif; letter-spacing: 1px; text-align: left; }
+.nyp-message { gap: 7px; margin: 0; padding: 10px 0 0; color: #56534a; font: 400 16px/1.45 "SnowVillage New Year Brush", "Yu Mincho", serif; letter-spacing: .7px; }
+.nyp-ink { display: block; writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; }
+.nyp-bottomline { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid #e6dfd0; }
+.nyp-wordmark { display: block; width: 118px; height: auto; }
+.nyp-actions { display: flex; align-items: center; gap: 12px; }
+.nyp-replay, .nyp-continue { min-height: 44px; padding: 9px 15px; border-radius: 2px; font: 400 13px/1.5 "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif; cursor: pointer; transition: background-color 180ms, color 180ms; }
+.nyp-replay { border: 1px solid transparent; background: transparent; color: #777063; }
+.nyp-continue { border: 1px solid #595548; background: #595548; color: #fffdf6; }
+.nyp-replay:hover, .nyp-close:hover { background: #ede7d9; color: #302c25; }
+.nyp-continue:hover { background: #38372f; }
+.nyp-dialog button:focus-visible { outline: 2px solid #1683ad; outline-offset: 3px; }
+.nyp-playing .nyp-ink { animation: nyp-ink var(--nyp-duration, 1600ms) cubic-bezier(.25, .6, .25, 1) var(--nyp-delay, 0ms) both; }
+.nyp-playing .nyp-sheep { animation: nyp-sheep 1700ms ease 700ms both; }
+.nyp-playing .nyp-art-caption { animation: nyp-caption 1200ms ease 2100ms both; }
+@keyframes nyp-arrive { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes nyp-ink { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes nyp-sheep { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes nyp-caption { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 650px) {
+  .nyp-dialog { width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .nyp-card { padding: 20px 20px 16px; }
+  .nyp-close { top: 10px; right: 10px; }
+  .nyp-topline { gap: 12px; }
+  .nyp-year { font-size: 29px; }
+  .nyp-date { font-size: 11px; letter-spacing: 1px; }
+  .nyp-body { grid-template-columns: 1fr; gap: 5px; padding: 20px 0 8px; }
+  .nyp-words { justify-content: center; gap: 17px; }
+  .nyp-title { font-size: 27px; gap: 4px; }
+  .nyp-message { font-size: 14px; gap: 5px; padding-top: 6px; }
+  .nyp-art { order: 2; height: 145px; flex-direction: row; }
+  .nyp-sheep { width: 155px; height: 145px; }
+  .nyp-sun { top: 12%; left: calc(50% - 56px); width: 112px; }
+  .nyp-art-caption { position: absolute; right: 8px; bottom: 25px; writing-mode: vertical-rl; font-size: 11px; letter-spacing: 2px; padding: 0; }
+  .nyp-bottomline { gap: 8px; padding-top: 12px; }
+  .nyp-wordmark { width: 90px; }
+  .nyp-actions { gap: 2px; }
+  .nyp-replay, .nyp-continue { font-size: 12px; padding: 9px; }
+}
+
+@media (max-width: 360px) {
+  .nyp-card { padding-left: 14px; padding-right: 14px; }
+  .nyp-words { gap: 12px; }
+  .nyp-title { font-size: 25px; }
+  .nyp-message { gap: 3px; }
+  .nyp-wordmark { width: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nyp-dialog[open], .nyp-playing .nyp-ink, .nyp-playing .nyp-sheep, .nyp-playing .nyp-art-caption { animation: none; }
+}
