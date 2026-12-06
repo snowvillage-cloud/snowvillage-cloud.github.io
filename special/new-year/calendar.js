@@ -3,7 +3,7 @@ export const NEW_YEAR_EVENT = Object.freeze({
   id: "new-year-2027",
   year: 2027,
   startsAt: Date.parse("2027-01-01T00:00:00+09:00"),
-  endsAt: Date.parse("2027-01-02T00:00:00+09:00"),
+  endsAt: Date.parse("2027-01-11T00:00:00+09:00"),
 });
 
 export const isNewYearActive = (now = Date.now()) =>
