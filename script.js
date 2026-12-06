@@ -1,3 +1,7 @@
+// Load the date-gated greeting from the site root, including on nested pages.
+import(new URL("./special/new-year/index.js", document.currentScript.src).href)
+  .catch((error) => console.warn("SnowVillage: New Year event unavailable.", error));
+
 // --- トップページの季節Hero背景 ---
 // テスト終了後に null へ戻すと、実際の日付判定に切り替わる。
 const SEASONAL_HERO_TEST_DATE = null;
@@ -194,7 +198,7 @@ const renderHeader = (pathToRoot, activeMenu) => {
   const logoSrc = `${pathToRoot}/images/brand/logo-white.png`;
   const logoHtml = `<a href="${pathToRoot}/" class="logo logo-home" aria-label="SnowVillage">
            <img src="${logoSrc}" alt="" class="logo-mark" />
-           <span class="logo-text">SnowVillage</span>
+           <img src="${pathToRoot}/images/brand/logo-wordmark.png" alt="SnowVillage" class="logo-wordmark" width="2048" height="406" />
          </a>`;
 
   // about 配下のサブページも「運営」タブをアクティブ扱い
